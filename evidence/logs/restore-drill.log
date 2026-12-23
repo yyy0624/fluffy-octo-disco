@@ -1,0 +1,14 @@
+[drill] 2026-12-23 14:05:11 备份文件：/opt/plant-atlas/backups/plant_atlas_20261223_140500.sql.gz
+[restore] 目标库：plant_atlas_restore_test（演练默认使用测试库）
+mysql: [Warning] Using a password on the command line interface can be insecure.
+[restore] 恢复完成。校验数据行数：
+mysql: [Warning] Using a password on the command line interface can be insecure.
+plants
+6
+target	cnt
+生产库 plants	6
+演练恢复库 plants	6
+生产库 users	COUNT(*)
+生产库 users	1
+演练恢复库 users	1
+[drill] 2026-12-23 14:05:11 恢复演练通过，测试库已清理
