@@ -33,8 +33,9 @@ deploy/certs/*.key
 *.zip
 !deploy/plant-atlas-trust-cert.zip
 
-# WorkBuddy 工作区数据（含本地会话信息）
+# WorkBuddy 工作区数据与文档转换中间产物
 .workbuddy/
+output/
 
 # 编辑器与系统文件
 .DS_Store

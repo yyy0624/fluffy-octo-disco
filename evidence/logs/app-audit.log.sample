@@ -1,0 +1,10 @@
+2026-12-23 13:49:13 [INFO] audit - action=bootstrap user=None ip= detail=初始管理员已创建
+2026-12-23 13:49:33 [INFO] audit - action=login user=1 ip= detail=user=1
+2026-12-23 13:49:44 [INFO] audit - action=login user=1 ip= detail=user=1
+2026-12-23 13:49:46 [INFO] audit - action=identify user=1 ip= detail=record=1 low=False failed=False
+2026-12-23 13:50:03 [INFO] audit - action=login user=1 ip= detail=user=1
+2026-12-23 13:54:59 [INFO] audit - action=login user=1 ip= detail=user=1
+2026-12-23 14:21:34 [INFO] audit - action=login user=1 ip= detail=user=1
+2026-12-23 14:21:37 [INFO] audit - action=identify user=1 ip= detail=record=2 low=False failed=False
+2026-12-23 14:36:25 [INFO] audit - action=login user=1 ip= detail=user=1
+2026-12-23 14:36:28 [INFO] audit - action=identify user=1 ip= detail=record=3 low=False failed=False

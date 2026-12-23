@@ -1,0 +1,13 @@
+id	user_id	action	detail	ip	created_at
+15	1	collection_delete	??????? 1	223.65.98.28	2026-12-23 14:36:30
+14	1	record_delete	?????? 3	223.65.98.28	2026-12-23 14:36:30
+13	1	identify	?? engine=dashscope species=??? conf=0.95 low=False failed=False	223.65.98.28	2026-12-23 14:36:28
+12	1	login	?? admin ??	223.65.98.28	2026-12-23 14:36:25
+11	1	collection_delete	??????? 1	223.65.98.28	2026-12-23 14:21:39
+10	1	record_delete	?????? 2	223.65.98.28	2026-12-23 14:21:39
+9	1	identify	?? engine=dashscope species=??? conf=0.95 low=False failed=False	223.65.98.28	2026-12-23 14:21:37
+8	1	login	?? admin ??	223.65.98.28	2026-12-23 14:21:34
+7	1	login	?? admin ??	223.65.98.28	2026-12-23 13:54:59
+6	1	collection_delete	??????? 1	223.65.98.28	2026-12-23 13:50:03
+5	1	record_delete	?????? 1	223.65.98.28	2026-12-23 13:50:03
+4	1	login	?? admin ??	223.65.98.28	2026-12-23 13:50:03

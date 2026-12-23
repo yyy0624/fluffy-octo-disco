@@ -1,0 +1,72 @@
+# Plant Atlas · Nginx HTTPS 配置（前后端分离 + 自签名证书版）
+# 用法：复制到 /etc/nginx/conf.d/plant-atlas.conf，nginx -t && systemctl reload nginx
+# 架构：Nginx 直接托管前端静态 HTML/CSS/JS/图片，仅将 /api/ 反向代理到本机 FastAPI(8000)；
+#       FastAPI 通过 SQLAlchemy 访问 MySQL(13306)。阿里云安全组仅放行 22/80/443，80 自动 301 跳 443。
+
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+    server_name _;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl default_server;
+    listen [::]:443 ssl default_server;
+    http2 on;
+    server_name _;
+
+    # 自签名证书（生成命令见 deploy/harden.sh；如改用正式证书直接替换路径）
+    ssl_certificate     /etc/nginx/cert/plant-atlas.crt;
+    ssl_certificate_key /etc/nginx/cert/plant-atlas.key;
+    ssl_protocols       TLSv1.2 TLSv1.3;
+    ssl_ciphers         HIGH:!aNULL:!MD5;
+    ssl_session_cache   shared:SSL:10m;
+
+    client_max_body_size 10m;
+
+    add_header X-Content-Type-Options nosniff always;
+    add_header X-Frame-Options DENY always;
+    add_header Referrer-Policy no-referrer always;
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+
+    # ---------- 前端层：Nginx 直接托管静态站点 ----------
+    root /opt/plant-atlas/frontend;
+    index index.html;
+
+    location = / {
+        try_files /index.html =404;
+    }
+
+    location /static/ {
+        alias /opt/plant-atlas/frontend/;
+        expires 7d;
+    }
+
+    location /uploads/ {
+        alias /opt/plant-atlas/uploads/;
+        expires 1d;
+    }
+
+    location /favicon.ico {
+        try_files /assets/leaf-placeholder.svg =204;
+    }
+
+    # ---------- 后端层：API 反向代理到 FastAPI ----------
+    location /api/ {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 120s;
+    }
+
+    access_log /var/log/nginx/plant-atlas-access.log;
+    error_log  /var/log/nginx/plant-atlas-error.log warn;
+}
+
+# 后续若绑定正式域名证书：
+# 1) 将 server_name _ 改为域名；2) 替换 ssl_certificate / ssl_certificate_key；
+# 3) 同步修改 /etc/plant-atlas/.env 中的 PUBLIC_BASE_URL=https://你的域名。
