@@ -1,0 +1,18 @@
+[Unit]
+Description=Plant Atlas FastAPI Application
+After=network.target mysql.service
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/plant-atlas/backend
+Environment="PATH=/opt/plant-atlas/backend/.venv/bin"
+ExecStart=/opt/plant-atlas/backend/.venv/bin/gunicorn app.main:app \
+          -k uvicorn.workers.UvicornWorker \
+          -b 127.0.0.1:8000 -w 2 --access-logfile /opt/plant-atlas/logs/gunicorn-access.log
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
