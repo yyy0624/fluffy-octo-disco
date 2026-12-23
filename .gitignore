@@ -42,3 +42,4 @@ output/
 Thumbs.db
 .idea/
 .vscode/
+*.miora
