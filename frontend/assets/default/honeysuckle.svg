@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">
+<rect width="320" height="200" fill="#f1f8e9"/>
+<circle cx="160" cy="115" r="52" fill="#fff176" opacity="0.5"/>
+<path d="M160 180 C160 120 110 80 60 75 C85 130 120 160 160 180Z" fill="#f9a825"/>
+<path d="M160 180 C160 110 215 75 265 72 C240 130 205 160 160 180Z" fill="#fff176"/>
+<path d="M160 190 L160 90" stroke="#33691e" stroke-width="4" fill="none"/>
+
+<text x="160" y="30" font-size="18" fill="#1b5e20" text-anchor="middle" font-family="sans-serif">金银花</text>
+</svg>
