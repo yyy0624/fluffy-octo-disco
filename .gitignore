@@ -1,0 +1,43 @@
+# 密钥与凭据（严禁入库）
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+/etc/plant-atlas/
+backup.env
+
+# Python 依赖与缓存
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# 运行期日志、上传文件与数据库
+logs/*.log
+logs/*.log.*
+uploads/*
+!uploads/.gitkeep
+*.db
+*.sqlite3
+*.sql.gz
+
+# 部署临时产物与证书私钥
+plant-atlas-deploy.tar.gz
+deploy/certs/*.key
+*.zip
+!deploy/plant-atlas-trust-cert.zip
+
+# WorkBuddy 工作区数据（含本地会话信息）
+.workbuddy/
+
+# 编辑器与系统文件
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
