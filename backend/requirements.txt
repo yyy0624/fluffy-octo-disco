@@ -1,0 +1,27 @@
+# ===== Web 框架与服务器 =====
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+gunicorn==23.0.0
+python-multipart==0.0.20
+
+# ===== 数据库（生产 MySQL / 本机 SQLite 冒烟测试由 DATABASE_URL 切换） =====
+SQLAlchemy==2.0.36
+PyMySQL==1.1.1
+cryptography==44.0.0
+
+# ===== 鉴权与安全 =====
+passlib[bcrypt]==1.7.4
+bcrypt==4.0.1
+python-jose[cryptography]==3.4.0
+
+# ===== 配置校验 =====
+pydantic==2.10.4
+pydantic-settings==2.7.0
+email-validator==2.2.0
+
+# ===== AI 识别（阿里云百炼 OpenAI 兼容 SDK；mock 模式无需 Key） =====
+openai==1.58.1
+httpx==0.28.1
+
+# ===== 测试 =====
+pytest==8.3.4

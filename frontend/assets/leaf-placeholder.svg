@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">
+<rect width="320" height="200" fill="#e8f5e9"/>
+<path d="M160 170 C160 110 120 70 70 60 C90 120 120 150 160 170Z" fill="#66bb6a"/>
+<path d="M160 170 C160 100 210 60 260 55 C240 120 205 150 160 170Z" fill="#43a047"/>
+<path d="M160 180 L160 110" stroke="#2e7d32" stroke-width="4" fill="none"/>
+<text x="160" y="30" font-size="16" fill="#2e7d32" text-anchor="middle" font-family="sans-serif">🌿 植物图鉴</text>
+</svg>
